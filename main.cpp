@@ -2,29 +2,45 @@
 
 int main(void)
 {
-    std::vector<Person> persons = {
-        Person("Mikko Jii", 21), 
-        Person("Lauri Hoo", 21),
-        Person("Matti Tee", 30)};
-    std::string giftName;
-    float price;
-    std::string manufacturer;
-    int receiver; // 0 == mikko, 1 == lauri, 2 == matti
+    int response = 0;
+    std::vector<Gift> gifts;
+    gifts.push_back(Gift("Sukat", 69.6969, "Äiti", "Mikko Jii"));
+    gifts.push_back(Gift("Pipo", 2.133, "Laurin äiti", "Lauri Hoo"));
+    gifts.push_back(Gift("lahja", 5, "valmistaja", "Matti Tee"));
     
     std::cout << "xXx__GiftApp__xXx" << std::endl;
-    std::cout << "Please insert gift" << std::endl;
-    std::cin >> giftName;
-    std::cout << "ty, then please insert its price" << std::endl;
-    std::cin >> price;
-    std::cout << "thx, then its manufacturer" << std::endl;
-    std::cin >> price;
-    std::cout << "and finally the receiver" << std::endl;
-    std::cout << "0 = Mikko Jii" << std::endl;
-    std::cout << "1 = Lauri Hoo" << std::endl;
-    std::cout << "2 = Matti Tee" << std::endl;
-    std::cin >> receiver;
+    do
+    {
+        do
+        {
+            std::cout << "Do you want to: \n"
+            "1. Insert a gift\n"
+            "2. view the list of gifts\n"
+            "3. remove a gift from the list\n"
+            "4. exit the program\n"
+            "insert number 1-4" << std::endl;
+            std::cin >> response;
+            if (std::cin.fail()) {
+                std::cin.clear();               // nollaa failbit
+                std::cin.ignore(1000, '\n');    // poistaa virheellisen syötteen
+                continue;
+            }
+        } while (response <= 1 && response >= 4);
 
-    std::vector<Gift> gifts;
-    gifts.push_back(Gift(giftName, price, manufacturer, persons[receiver]));
-
+        switch (response)
+        {
+        case 1:
+            addGift(gifts);
+            break;
+        case 2:
+            listGifts(gifts);
+            break;
+        case 3:
+            removeGift(gifts);
+            break;
+        case 4:
+            std::cout << "quitting now!" << std::endl;
+            return 0;
+        }
+    } while(1);
 }
