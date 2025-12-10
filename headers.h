@@ -18,10 +18,9 @@ class Gift
 {
     public:
         //std::string getGift();
-        Gift::Gift(std::string giftName, float price, std::string manufacturer, std::string receiver);
+        Gift(std::string giftName, float price, std::string manufacturer, class Person);
     private:
         std::string giftName;
-        std::string receiver;
         std::string manufacturer;
         float price;
 };

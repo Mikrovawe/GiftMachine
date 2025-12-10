@@ -1,7 +1,7 @@
 #include "headers.h"
 
 
-Gift::Gift(std::string giftName, float price, std::string manufacturer, std::string receiver)
+Gift::Gift(std::string giftName, float price, std::string manufacturer, class Person)
 {
     this->giftName = giftName;
     this->manufacturer = manufacturer;
